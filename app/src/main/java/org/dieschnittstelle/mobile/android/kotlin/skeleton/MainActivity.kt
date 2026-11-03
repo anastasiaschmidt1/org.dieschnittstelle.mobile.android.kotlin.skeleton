@@ -32,6 +32,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.MADDemoTheme
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,8 +73,11 @@ fun MediaListItemView(modifier: Modifier = Modifier) {
         Spacer(Modifier.width(20.dp));
         Column(modifier = Modifier.weight(1f)){
             Text(text = myItem.title, fontSize = 30.sp);
-            Text(text = myItem.added.toString(), fontSize = 15.sp);
-        }
+            Text(
+                text = SimpleDateFormat("dd.MMMM.yyyy HH:mm", Locale.GERMANY)
+                    .format(Date(myItem.added)),
+                fontSize = 15.sp
+            )        }
         IconButton(onClick = {}) {
             Icon(imageVector = Icons.Default.MoreVert,
                 contentDescription = "Options",
