@@ -58,31 +58,37 @@ class MainActivity : ComponentActivity() {
 }
 
 // Datenmodell mit Titel, Bildquelle, Erstellungsdatum (1)
-class MediaItem(var title : String, var src : String){
+class MediaItem(var title: String, var src: String) {
     var added = System.currentTimeMillis()
 }
 
 @Composable
 fun MediaListItemView(modifier: Modifier = Modifier) {
     var myItem = MediaItem("lorem", "https://picsum.photos/200/300")
-    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically){
-        AsyncImage(model = myItem.src,
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+        AsyncImage(
+            model = myItem.src,
             contentDescription = myItem.title,
-            modifier = Modifier.width(100.dp).height(100.dp),
-            contentScale = ContentScale.FillBounds);
+            modifier = Modifier
+                .width(100.dp)
+                .height(100.dp),
+            contentScale = ContentScale.FillBounds,
+        );
         Spacer(Modifier.width(20.dp));
-        Column(modifier = Modifier.weight(1f)){
+        Column(modifier = Modifier.weight(1f)) {
             Text(text = myItem.title, fontSize = 30.sp);
             Text(
                 text = SimpleDateFormat("dd.MMMM.yyyy HH:mm", Locale.GERMANY)
                     .format(Date(myItem.added)),
-                fontSize = 15.sp
-            )        }
+                fontSize = 15.sp,
+            )
+        }
         IconButton(onClick = {}) {
-            Icon(imageVector = Icons.Default.MoreVert,
+            Icon(
+                imageVector = Icons.Default.MoreVert,
                 contentDescription = "Options",
                 tint = Color.DarkGray,
-                modifier = Modifier.size(50.dp)
+                modifier = Modifier.size(50.dp),
             )
         }
     }
@@ -95,10 +101,10 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
     var usename = remember { mutableStateOf(name) }
     Text(
         text = "Hello ${usename.value}!",
-        modifier = modifier.clickable{
+        modifier = modifier.clickable {
             usename.value += (" " + usename.value)
             Log.i(logger, "username is now: ${usename.value}")
-        }
+        },
     )
 }
 
