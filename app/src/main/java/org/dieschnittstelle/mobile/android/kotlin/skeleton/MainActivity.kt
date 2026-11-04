@@ -35,6 +35,8 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.MADDemoTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.random.Random
+import kotlin.random.Random.Default.nextInt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,6 +59,18 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+val titles = listOf("lorem", "ipsum", "bla bla", "keks")
+val dims = listOf(50, 100, 150, 200, 300, 500)
+
+fun generateRandomItem(): MediaItem {
+    val title = titles.get(Random.nextInt(0, titles.size))
+    val width = dims.get(Random.nextInt(0, dims.size))
+    val height = dims.get(Random.nextInt(0, dims.size))
+
+    return MediaItem(title, "https:picsum.photos/$width/$height")
+
+}
+
 // Datenmodell mit Titel, Bildquelle, Erstellungsdatum (1)
 class MediaItem(var title: String, var src: String) {
     var added = System.currentTimeMillis()
@@ -64,7 +78,7 @@ class MediaItem(var title: String, var src: String) {
 
 @Composable
 fun MediaListItemView(modifier: Modifier = Modifier) {
-    var myItem = MediaItem("lorem", "https://picsum.photos/200/300")
+    var myItem = generateRandomItem()
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         AsyncImage(
             model = myItem.src,
