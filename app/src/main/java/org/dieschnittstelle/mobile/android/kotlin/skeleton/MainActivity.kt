@@ -21,8 +21,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -83,14 +85,14 @@ class MediaItem(var title: String, var src: String) {
 @Composable
 fun MediaListItemView(modifier: Modifier = Modifier) {
     val logger = "MediaListItemView"
-    var myItem = remember { mutableStateOf(generateRandomItem()) }
-    Log.i(logger, "recomposing for: ${myItem.value}")
+    var myItem by remember { mutableStateOf(generateRandomItem()) }
+    Log.i(logger, "recomposing for: ${myItem}")
 
 
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         AsyncImage(
-            model = myItem.value.src,
-            contentDescription = myItem.value.title,
+            model = myItem.src,
+            contentDescription = myItem.title,
             modifier = Modifier
                 .width(100.dp)
                 .height(100.dp),
@@ -98,16 +100,16 @@ fun MediaListItemView(modifier: Modifier = Modifier) {
         );
         Spacer(Modifier.width(20.dp));
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = myItem.value.title, fontSize = 30.sp);
+            Text(text = myItem.title, fontSize = 30.sp);
             Text(
                 text = SimpleDateFormat("dd.MMMM.yyyy HH:mm", Locale.GERMANY)
-                    .format(Date(myItem.value.added)),
+                    .format(Date(myItem.added)),
                 fontSize = 15.sp,
             )
         }
         IconButton(
             onClick = {
-                myItem.value = generateRandomItem()
+                myItem = generateRandomItem()
                 Log.i(logger, "modified myItem to: $myItem")
             },
         ) {
