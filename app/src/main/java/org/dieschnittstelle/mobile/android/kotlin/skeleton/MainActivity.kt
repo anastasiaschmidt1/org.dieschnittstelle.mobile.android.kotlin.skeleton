@@ -56,7 +56,7 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     LazyColumn(modifier = Modifier.padding(innerPadding)) {
                         items(mediaItems) {
-                            MediaListItemView(item)
+                            MediaListItemView(it)
                         }
                     }
                     MediaListItemView(item, modifier = Modifier.padding(innerPadding))
