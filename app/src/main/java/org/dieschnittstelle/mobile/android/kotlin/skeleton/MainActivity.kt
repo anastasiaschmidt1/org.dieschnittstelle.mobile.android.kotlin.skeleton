@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Icon
@@ -43,11 +45,21 @@ import kotlin.random.Random.Default.nextInt
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val item = generateRandomItem()
+
+        val mediaItems = List(10) { generateRandomItem() }
+
         enableEdgeToEdge()
         setContent {
             MADDemoTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MediaListItemView(modifier = Modifier.padding(innerPadding))
+                    LazyColumn(modifier = Modifier.padding(innerPadding)) {
+                        items(mediaItems) {
+                            MediaListItemView(item)
+                        }
+                    }
+                    MediaListItemView(item, modifier = Modifier.padding(innerPadding))
                     /*
                     Greeting(
                         name = "MAD WS26",
@@ -83,9 +95,11 @@ class MediaItem(var title: String, var src: String) {
 }
 
 @Composable
-fun MediaListItemView(modifier: Modifier = Modifier) {
+fun MediaListItemView(myItemObj: MediaItem, modifier: Modifier = Modifier) {
     val logger = "MediaListItemView"
-    var myItem by remember { mutableStateOf(generateRandomItem()) }
+
+    // var myItem by STATE -> STATE.getValue()
+    var myItem by remember { mutableStateOf(myItemObj) }
     Log.i(logger, "recomposing for: ${myItem}")
 
 
