@@ -83,8 +83,9 @@ class MediaItem(var title: String, var src: String) {
 @Composable
 fun MediaListItemView(modifier: Modifier = Modifier) {
     val logger = "MediaListItemView"
-    Log.i(logger, "recomposing")
-    var myItem = mutableStateOf(generateRandomItem())
+    var myItem = remember { mutableStateOf(generateRandomItem()) }
+    Log.i(logger, "recomposing for: ${myItem.value}")
+
 
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         AsyncImage(
