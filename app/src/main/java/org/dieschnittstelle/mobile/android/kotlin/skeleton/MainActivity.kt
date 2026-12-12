@@ -74,15 +74,22 @@ fun generateRandomItem(): MediaItem {
 // Datenmodell mit Titel, Bildquelle, Erstellungsdatum (1)
 class MediaItem(var title: String, var src: String) {
     var added = System.currentTimeMillis()
+
+    override fun toString(): String {
+        return "Mediaitem($title, $src, $added)"
+    }
 }
 
 @Composable
 fun MediaListItemView(modifier: Modifier = Modifier) {
-    var myItem = generateRandomItem()
+    val logger = "MediaListItemView"
+    Log.i(logger, "recomposing")
+    var myItem = mutableStateOf(generateRandomItem())
+
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         AsyncImage(
-            model = myItem.src,
-            contentDescription = myItem.title,
+            model = myItem.value.src,
+            contentDescription = myItem.value.title,
             modifier = Modifier
                 .width(100.dp)
                 .height(100.dp),
@@ -90,14 +97,19 @@ fun MediaListItemView(modifier: Modifier = Modifier) {
         );
         Spacer(Modifier.width(20.dp));
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = myItem.title, fontSize = 30.sp);
+            Text(text = myItem.value.title, fontSize = 30.sp);
             Text(
                 text = SimpleDateFormat("dd.MMMM.yyyy HH:mm", Locale.GERMANY)
-                    .format(Date(myItem.added)),
+                    .format(Date(myItem.value.added)),
                 fontSize = 15.sp,
             )
         }
-        IconButton(onClick = {}) {
+        IconButton(
+            onClick = {
+                myItem.value = generateRandomItem()
+                Log.i(logger, "modified myItem to: $myItem")
+            },
+        ) {
             Icon(
                 imageVector = Icons.Default.MoreVert,
                 contentDescription = "Options",
