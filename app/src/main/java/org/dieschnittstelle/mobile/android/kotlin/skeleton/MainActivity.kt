@@ -16,8 +16,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -40,7 +42,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlin.random.Random
-import kotlin.random.Random.Default.nextInt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,8 +56,11 @@ class MainActivity : ComponentActivity() {
             MADDemoTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     LazyColumn(modifier = Modifier.padding(innerPadding)) {
-                        items(mediaItems) { item ->
-                            MediaListItemView(item)
+                        itemsIndexed(mediaItems) { index, item ->
+                            MediaItemView(item)
+                            if (index < mediaItems.lastIndex) {
+                                HorizontalDivider()
+                            }
                         }
                     }
                     /*
@@ -94,15 +98,15 @@ class MediaItem(var title: String, var src: String) {
 }
 
 @Composable
-fun MediaListItemView(myItemObj: MediaItem, modifier: Modifier = Modifier) {
-    val logger = "MediaListItemView"
+fun MediaItemView(myItemObj: MediaItem, modifier: Modifier = Modifier) {
+    val logger = "MediaItemView"
 
     // var myItem by STATE -> STATE.getValue()
     var myItem by remember { mutableStateOf(myItemObj) }
     Log.i(logger, "recomposing for: ${myItem}")
 
 
-    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier = modifier.padding(0.dp, 5.dp, 0.dp, 5.dp), verticalAlignment = Alignment.CenterVertically) {
         AsyncImage(
             model = myItem.src,
             contentDescription = myItem.title,
