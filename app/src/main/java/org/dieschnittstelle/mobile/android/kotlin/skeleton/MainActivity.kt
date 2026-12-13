@@ -28,6 +28,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -49,9 +50,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val item = generateRandomItem()
-
-        val mediaItems = List(10) { generateRandomItem() }
+        val mediaItems = MutableList(5) { generateRandomItem() }
+        val mediaItemsStateList = mutableStateListOf<MediaItem>();
+        mediaItemsStateList.addAll(mediaItems)
 
         enableEdgeToEdge()
         setContent {
@@ -61,7 +62,9 @@ class MainActivity : ComponentActivity() {
                     floatingActionButton = {
                         FloatingActionButton(
                             {
-                                Log.i("FloatingActionButton", "adding new element to the list")
+                                val newItem = generateRandomItem()
+                                Log.i("FloatingActionButton", "adding new element to the list $newItem")
+                                mediaItemsStateList.add(newItem)
                             },
                         )
                         {
@@ -75,9 +78,9 @@ class MainActivity : ComponentActivity() {
 
                     ) { innerPadding ->
                     LazyColumn(modifier = Modifier.padding(innerPadding)) {
-                        itemsIndexed(mediaItems) { index, item ->
+                        itemsIndexed(mediaItemsStateList) { index, item ->
                             MediaItemView(item)
-                            if (index < mediaItems.lastIndex) {
+                            if (index < mediaItemsStateList.lastIndex) {
                                 HorizontalDivider()
                             }
                         }
