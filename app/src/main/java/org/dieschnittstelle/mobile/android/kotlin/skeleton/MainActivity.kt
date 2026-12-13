@@ -59,7 +59,6 @@ class MainActivity : ComponentActivity() {
                             MediaListItemView(it)
                         }
                     }
-                    MediaListItemView(item, modifier = Modifier.padding(innerPadding))
                     /*
                     Greeting(
                         name = "MAD WS26",
