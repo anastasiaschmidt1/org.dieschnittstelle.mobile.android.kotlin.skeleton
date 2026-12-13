@@ -55,8 +55,8 @@ class MainActivity : ComponentActivity() {
             MADDemoTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     LazyColumn(modifier = Modifier.padding(innerPadding)) {
-                        items(mediaItems) {
-                            MediaListItemView(it)
+                        items(mediaItems) { item ->
+                            MediaListItemView(item)
                         }
                     }
                     /*
