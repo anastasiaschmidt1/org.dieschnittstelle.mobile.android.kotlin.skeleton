@@ -18,7 +18,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,7 +56,24 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MADDemoTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    floatingActionButton = {
+                        FloatingActionButton(
+                            {
+                                Log.i("FloatingActionButton", "adding new element to the list")
+                            },
+                        )
+                        {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                "Add ne item",
+                                modifier = Modifier.size(50.dp),
+                            )
+                        }
+                    },
+
+                    ) { innerPadding ->
                     LazyColumn(modifier = Modifier.padding(innerPadding)) {
                         itemsIndexed(mediaItems) { index, item ->
                             MediaItemView(item)
