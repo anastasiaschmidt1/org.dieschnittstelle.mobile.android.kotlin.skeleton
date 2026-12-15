@@ -32,10 +32,12 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -77,22 +79,15 @@ class MainActivity : ComponentActivity() {
                     },
 
                     ) { innerPadding ->
-                    LazyColumn(modifier = Modifier.padding(innerPadding)) {
-                        itemsIndexed(mediaItemsStateList) { index, item ->
-                            MediaItemView(item)
-                            if (index < mediaItemsStateList.lastIndex) {
-                                HorizontalDivider()
-                            }
-                        }
-                    }
-                    /*
-                    Greeting(
-                        name = "MAD WS26",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                     */
-
+                    MediaItemList(mediaItemsStateList, modifier = Modifier.padding(innerPadding))
                 }
+                /*
+                Greeting(
+                    name = "MAD WS26",
+                    modifier = Modifier.padding(innerPadding)
+                )
+                 */
+
             }
         }
     }
@@ -120,18 +115,48 @@ class MediaItem(var title: String, var src: String) {
 }
 
 @Composable
-fun MediaItemView(myItemObj: MediaItem, modifier: Modifier = Modifier) {
+fun MediaItemList(mediaItems: MutableList<MediaItem>, modifier: Modifier = Modifier) {
+    val logger = "MediaItemList"
+    Log.i(logger, "recomposing for list with ${mediaItems.size} items")
+    LazyColumn(modifier = modifier) {
+        Log.i("LazyColumn", "recomposing for list with ${mediaItems.size} items")
+        itemsIndexed(mediaItems) { index, item ->
+            MediaItemView(item, mediaItems)
+            if (index < mediaItems.lastIndex) {
+                HorizontalDivider()
+            }
+        }
+    }
+}
+
+@Composable
+fun MediaItemView(myItemObj: MediaItem, mediaItems: MutableList<MediaItem>, modifier: Modifier = Modifier) {
     val logger = "MediaItemView"
 
-    // var myItem by STATE -> STATE.getValue()
-    var myItem by remember { mutableStateOf(myItemObj) }
-    Log.i(logger, "recomposing for: ${myItem}")
+    //var myItemState = remember { mutableStateOf(myItemObj) }
+    var updatedState = mutableStateOf(false)
+
+    Log.i(logger, "recomposing for: ${myItemObj}")
 
 
-    Row(modifier = modifier.padding(0.dp, 5.dp, 0.dp, 5.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        modifier = modifier
+            .padding(0.dp, 5.dp, 0.dp, 5.dp)
+            .clickable(
+                onClick =
+                    {
+                        // val newItem = MediaItem(myItemState.value.title + " " + myItemState.value.title, myItemState.value.src)
+                        // myItemState.value = newItem
+                        myItemObj.title += (" " + myItemObj.title)
+                        updatedState.value = true
+                        Log.i(logger, "modified myItem to: $myItemObj")
+                    },
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         AsyncImage(
-            model = myItem.src,
-            contentDescription = myItem.title,
+            model = myItemObj.src,
+            contentDescription = myItemObj.title,
             modifier = Modifier
                 .width(100.dp)
                 .height(100.dp),
@@ -139,17 +164,27 @@ fun MediaItemView(myItemObj: MediaItem, modifier: Modifier = Modifier) {
         );
         Spacer(Modifier.width(20.dp));
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = myItem.title, fontSize = 30.sp);
+            Text(
+                text = myItemObj.title,
+                fontSize = 30.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            );
             Text(
                 text = SimpleDateFormat("dd.MMMM.yyyy HH:mm", Locale.GERMANY)
-                    .format(Date(myItem.added)),
+                    .format(Date(myItemObj.added)),
                 fontSize = 15.sp,
+            )
+            Text(
+                text = updatedState.value.toString(),
+                fontSize = 15.sp,
+                modifier = Modifier.height(0.dp),
             )
         }
         IconButton(
             onClick = {
-                myItem = generateRandomItem()
-                Log.i(logger, "modified myItem to: $myItem")
+                Log.i(logger, "will remove from list: ${myItemObj}")
+                mediaItems.remove(myItemObj)
             },
         ) {
             Icon(
