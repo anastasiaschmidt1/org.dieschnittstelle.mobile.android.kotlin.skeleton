@@ -27,6 +27,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -121,7 +122,21 @@ fun MediaItemList(mediaItems: MutableList<MediaItem>, modifier: Modifier = Modif
     LazyColumn(modifier = modifier) {
         Log.i("LazyColumn", "recomposing for list with ${mediaItems.size} items")
         itemsIndexed(mediaItems) { index, item ->
-            MediaItemView(item, mediaItems)
+            val updatedState = mutableStateOf(false)
+            MediaItemView(
+                item,
+                updatedState,
+                onSelect = { item ->
+                    item.title += (" " + item.title)
+                    updatedState.value = true
+                    Log.i(logger, "modified myItem to: $item")
+
+                },
+                onSelectOptions = { item ->
+                    Log.i(logger, "will remove element from list: ${item}")
+                    mediaItems.remove(item)
+                },
+            )
             if (index < mediaItems.lastIndex) {
                 HorizontalDivider()
             }
@@ -130,13 +145,17 @@ fun MediaItemList(mediaItems: MutableList<MediaItem>, modifier: Modifier = Modif
 }
 
 @Composable
-fun MediaItemView(myItemObj: MediaItem, mediaItems: MutableList<MediaItem>, modifier: Modifier = Modifier) {
+fun MediaItemView(
+    myItemObj: MediaItem,
+    updated: MutableState<Boolean>,
+    onSelect: (MediaItem) -> Unit,
+    onSelectOptions: (MediaItem) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val logger = "MediaItemView"
 
-    //var myItemState = remember { mutableStateOf(myItemObj) }
-    var updatedState = mutableStateOf(false)
-
     Log.i(logger, "recomposing for: ${myItemObj}")
+    updated.value = false
 
 
     Row(
@@ -145,11 +164,8 @@ fun MediaItemView(myItemObj: MediaItem, mediaItems: MutableList<MediaItem>, modi
             .clickable(
                 onClick =
                     {
-                        // val newItem = MediaItem(myItemState.value.title + " " + myItemState.value.title, myItemState.value.src)
-                        // myItemState.value = newItem
-                        myItemObj.title += (" " + myItemObj.title)
-                        updatedState.value = true
-                        Log.i(logger, "modified myItem to: $myItemObj")
+                        Log.i(logger, "onSelect will be run")
+                        onSelect.invoke(myItemObj)
                     },
             ),
         verticalAlignment = Alignment.CenterVertically,
@@ -176,15 +192,15 @@ fun MediaItemView(myItemObj: MediaItem, mediaItems: MutableList<MediaItem>, modi
                 fontSize = 15.sp,
             )
             Text(
-                text = updatedState.value.toString(),
+                text = updated.value.toString(),
                 fontSize = 15.sp,
                 modifier = Modifier.height(0.dp),
             )
         }
         IconButton(
             onClick = {
-                Log.i(logger, "will remove from list: ${myItemObj}")
-                mediaItems.remove(myItemObj)
+                Log.i(logger, "onSelectOptions will be run")
+                onSelectOptions.invoke(myItemObj)
             },
         ) {
             Icon(
