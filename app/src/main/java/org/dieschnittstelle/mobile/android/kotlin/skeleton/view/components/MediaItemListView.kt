@@ -7,19 +7,20 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
-import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItem
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItemCRUDOperations
 
 
 @Composable
 fun MediaItemListView(
-    mediaItems: MutableList<MediaItem>,
+    crudOperations: MediaItemCRUDOperations,
     modifier: Modifier = Modifier,
 ) {
     val logger = "MediaItemListView"
-    Log.i(logger, "recomposing for list with ${mediaItems.size} items")
+
+    Log.i(logger, "recomposing for list with ${crudOperations.getAllItems().size} items")
     LazyColumn(modifier = modifier) {
-        Log.i("LazyColumn", "recomposing for list with ${mediaItems.size} items")
-        itemsIndexed(mediaItems) { index, item ->
+        Log.i("LazyColumn", "recomposing for list with ${crudOperations.getAllItems().size} elements")
+        itemsIndexed(crudOperations.getAllItems()) { index, item ->
             val updatedState = mutableStateOf(false)
             MediaItemView(
                 item,
@@ -28,14 +29,13 @@ fun MediaItemListView(
                     item.title += (" " + item.title)
                     updatedState.value = true
                     Log.i(logger, "modified myItem to: $item")
-
                 },
                 onSelectOptions = { item ->
                     Log.i(logger, "will remove element from list: ${item}")
-                    mediaItems.remove(item)
+                    crudOperations.getAllItems().remove(item)
                 },
             )
-            if (index < mediaItems.lastIndex) {
+            if (index < crudOperations.getAllItems().lastIndex) {
                 HorizontalDivider()
             }
         }
