@@ -1,0 +1,43 @@
+package org.dieschnittstelle.mobile.android.kotlin.skeleton.view
+
+import android.util.Log
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItem
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomItem
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.MediaItemListView
+
+@Composable
+fun MediaOverview(mediaItems: MutableList<MediaItem>, modifier: Modifier = Modifier) {
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        floatingActionButton = {
+            FloatingActionButton(
+                {
+                    val newItem = generateRandomItem()
+                    Log.i("FloatingActionButton", "adding new element to the list $newItem")
+                    mediaItems.add(newItem)
+                },
+            )
+            {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    "Add ne item",
+                    modifier = Modifier.size(50.dp),
+                )
+            }
+        },
+
+        ) { innerPadding ->
+        MediaItemListView(mediaItems, modifier = Modifier.padding(innerPadding))
+    }
+}
