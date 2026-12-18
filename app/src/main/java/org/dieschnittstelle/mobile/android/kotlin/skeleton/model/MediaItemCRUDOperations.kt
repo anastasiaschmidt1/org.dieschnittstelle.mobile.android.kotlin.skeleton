@@ -6,8 +6,8 @@ interface MediaItemCRUDOperations {
     fun createItem(item: MediaItem): MediaItem
     fun updateItem(item: MediaItem): Boolean
     fun deleteItem(id: Long)
-    fun readAllItems(): List<MediaItem>
-    fun getAllItems(): List<MediaItem>
+    fun readAllItems(): MutableList<MediaItem>
+    fun getAllItems(): MutableList<MediaItem>
 
 }
 
@@ -28,15 +28,15 @@ class SimpleMediaItemCRUDOperationsImpl : MediaItemCRUDOperations {
         TODO("Not yet implemented")
     }
 
-    override fun readAllItems(): List<MediaItem> {
+    override fun readAllItems(): MutableList<MediaItem> {
         val mediaItems = MutableList(5) { generateRandomItem() }
         mediaItemsStateList.addAll(mediaItems);
 
         return mediaItemsStateList;
     }
 
-    override fun getAllItems(): List<MediaItem> {
-        TODO("Not yet implemented")
+    override fun getAllItems(): MutableList<MediaItem> {
+        return mediaItemsStateList
     }
 
 }
