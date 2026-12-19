@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateListOf
 interface MediaItemCRUDOperations {
     fun createItem(item: MediaItem): MediaItem
     fun updateItem(item: MediaItem): Boolean
-    fun deleteItem(id: Long)
+    fun deleteItem(item: MediaItem): Boolean
     fun readAllItems(): MutableList<MediaItem>
     fun getAllItems(): MutableList<MediaItem>
 
@@ -21,11 +21,12 @@ class SimpleMediaItemCRUDOperationsImpl : MediaItemCRUDOperations {
     }
 
     override fun updateItem(item: MediaItem): Boolean {
-        TODO("Not yet implemented")
+        return true
     }
 
-    override fun deleteItem(id: Long) {
-        TODO("Not yet implemented")
+    override fun deleteItem(item: MediaItem): Boolean {
+        mediaItemsStateList.remove(item)
+        return true;
     }
 
     override fun readAllItems(): MutableList<MediaItem> {
@@ -40,3 +41,63 @@ class SimpleMediaItemCRUDOperationsImpl : MediaItemCRUDOperations {
     }
 
 }
+
+class LocalDatabaseMediaItemCRUDOperationsImpl : MediaItemCRUDOperations {
+
+
+    val mediaItemsStateList = mutableStateListOf<MediaItem>()
+
+    val crudOperations: RoomSQLiteAccessInterfaceForMediaItem = null;
+
+
+    override fun createItem(item: MediaItem): MediaItem {
+        // call create on the database
+        val id = crudOperations.create(item)
+        item.id = id
+
+        // than update the state for triggering ui update
+        mediaItemsStateList.add(item)
+        return item;
+    }
+
+    override fun updateItem(item: MediaItem): Boolean {
+        // call update on the database
+        crudOperations.update(item)
+        // than update the state for triggering ui update
+        return true;
+    }
+
+    override fun deleteItem(item: MediaItem): Boolean {
+        // call delete on the database
+        crudOperations.delete(item)
+        // than update the state for triggering ui update
+        mediaItemsStateList.remove(item)
+        return true;
+    }
+
+    override fun readAllItems(): MutableList<MediaItem> {
+        // call readAll on the database
+        val allItems = crudOperations.readAll()
+        mediaItemsStateList.addAll(allItems)
+
+        // than update the state for triggering ui update
+        return mediaItemsStateList;
+    }
+
+    override fun getAllItems(): MutableList<MediaItem> {
+        //  return the current state object
+        return mediaItemsStateList;
+    }
+}
+
+interface RoomSQLiteAccessInterfaceForMediaItem {
+    fun create(item: MediaItem): Long
+    fun update(item: MediaItem)
+    fun delete(item: MediaItem)
+    fun readAll(): List<MediaItem>
+}
+
+// when using room:
+// 1. which data shall be persisted in the db? -> Entity
+// 2. which operations do we need to call on the db for these data? -> dao interface
+// 3. which concrete db shall provide us the data and the operations?

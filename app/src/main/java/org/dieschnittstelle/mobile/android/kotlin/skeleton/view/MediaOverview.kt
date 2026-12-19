@@ -20,6 +20,7 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.Media
 fun MediaOverview(crudOperations: MediaItemCRUDOperations, modifier: Modifier = Modifier) {
 
     crudOperations.readAllItems();
+    Log.i("MediaOverview", "read items: ${crudOperations.getAllItems()}")
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),

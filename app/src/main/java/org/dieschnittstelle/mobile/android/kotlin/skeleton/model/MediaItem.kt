@@ -1,5 +1,7 @@
 package org.dieschnittstelle.mobile.android.kotlin.skeleton.model
 
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import kotlin.random.Random
 
 
@@ -15,11 +17,17 @@ fun generateRandomItem(): MediaItem {
 
 }
 
-class MediaItem(var title: String, var src: String) {
+@Entity
+class MediaItem(
+    var title: String, var src: String,
+) {
+    @PrimaryKey(autoGenerate = true)
+    var id = 0L
+
     var added = System.currentTimeMillis()
 
     override fun toString(): String {
-        return "Mediaitem($title, $src, $added)"
+        return "MediaItem($title, $src, $added)"
     }
 }
 
