@@ -88,9 +88,11 @@ class LocalDatabaseMediaItemCRUDOperationsImpl(context: Context) : MediaItemCRUD
     }
 
     override fun readAllItems(): MutableList<MediaItem> {
-        // call readAll on the database
-        val allItems = crudOperations.readAll()
-        mediaItemsStateList.addAll(allItems)
+        if (mediaItemsStateList.isEmpty()) {
+            // call readAll on the database
+            val allItems = crudOperations.readAll()
+            mediaItemsStateList.addAll(allItems)
+        }
 
         // than update the state for triggering ui update
         return mediaItemsStateList;

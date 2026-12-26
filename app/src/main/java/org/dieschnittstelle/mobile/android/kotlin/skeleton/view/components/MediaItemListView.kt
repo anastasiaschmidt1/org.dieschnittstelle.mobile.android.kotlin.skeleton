@@ -7,12 +7,15 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItemCRUDOperations
 
 
 @Composable
 fun MediaItemListView(
     crudOperations: MediaItemCRUDOperations,
+    navController: NavHostController,
     modifier: Modifier = Modifier,
 ) {
     val logger = "MediaItemListView"
@@ -26,12 +29,15 @@ fun MediaItemListView(
                 item,
                 updatedState,
                 onSelect = { item ->
-                    item.title += (" " + item.title)
+                    navController.navigate("detailview/${item.id}")
 
+                    /*
+                    item.title += (" " + item.title)
                     Thread {
                         crudOperations.updateItem(item)
                         updatedState.value = true
                     }.start()
+                    */
 
                     Log.i(logger, "modified myItem to: $item")
                 },

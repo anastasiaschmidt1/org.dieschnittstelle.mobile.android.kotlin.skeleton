@@ -12,12 +12,17 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItemCRUDOperations
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomItem
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.MediaItemListView
 
 @Composable
-fun MediaOverview(crudOperations: MediaItemCRUDOperations, modifier: Modifier = Modifier) {
+fun MediaOverview(
+    crudOperations: MediaItemCRUDOperations,
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
+) {
 
     Thread {
         crudOperations.readAllItems()
@@ -48,6 +53,6 @@ fun MediaOverview(crudOperations: MediaItemCRUDOperations, modifier: Modifier = 
         },
 
         ) { innerPadding ->
-        MediaItemListView(crudOperations, modifier = Modifier.padding(innerPadding))
+        MediaItemListView(crudOperations, navController, modifier = Modifier.padding(innerPadding))
     }
 }
