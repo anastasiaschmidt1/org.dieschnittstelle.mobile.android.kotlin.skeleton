@@ -19,7 +19,10 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.Media
 @Composable
 fun MediaOverview(crudOperations: MediaItemCRUDOperations, modifier: Modifier = Modifier) {
 
-    crudOperations.readAllItems();
+    Thread {
+        crudOperations.readAllItems()
+    }.start()
+
     Log.i("MediaOverview", "read items: ${crudOperations.getAllItems()}")
 
     Scaffold(
@@ -29,7 +32,10 @@ fun MediaOverview(crudOperations: MediaItemCRUDOperations, modifier: Modifier = 
                 {
                     val newItem = generateRandomItem()
                     Log.i("FloatingActionButton", "adding new element to the list $newItem")
-                    crudOperations.createItem(newItem)
+
+                    Thread {
+                        crudOperations.createItem(newItem)
+                    }.start()
                 },
             )
             {

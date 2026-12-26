@@ -1,6 +1,15 @@
 package org.dieschnittstelle.mobile.android.kotlin.skeleton.model
 
+import android.content.Context
 import androidx.compose.runtime.mutableStateListOf
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Room
+import androidx.room.Update
+import androidx.room.Database
+import androidx.room.RoomDatabase
 
 interface MediaItemCRUDOperations {
     fun createItem(item: MediaItem): MediaItem
@@ -42,12 +51,15 @@ class SimpleMediaItemCRUDOperationsImpl : MediaItemCRUDOperations {
 
 }
 
-class LocalDatabaseMediaItemCRUDOperationsImpl : MediaItemCRUDOperations {
+class LocalDatabaseMediaItemCRUDOperationsImpl(context: Context) : MediaItemCRUDOperations {
 
 
     val mediaItemsStateList = mutableStateListOf<MediaItem>()
 
-    val crudOperations: RoomSQLiteAccessInterfaceForMediaItem = null;
+    val db = Room.databaseBuilder(context, MediaItemSQLiteDatabase::class.java, "mediaitem-db").build()
+
+
+    val crudOperations: RoomSQLiteAccessInterfaceForMediaItem = db.getDao();
 
 
     override fun createItem(item: MediaItem): MediaItem {
@@ -90,14 +102,27 @@ class LocalDatabaseMediaItemCRUDOperationsImpl : MediaItemCRUDOperations {
     }
 }
 
+@Dao
 interface RoomSQLiteAccessInterfaceForMediaItem {
+    @Insert
     fun create(item: MediaItem): Long
+
+    @Update
     fun update(item: MediaItem)
+
+    @Delete
     fun delete(item: MediaItem)
+
+    @Query("SELECT * FROM MediaItem")
     fun readAll(): List<MediaItem>
+}
+
+@Database(entities = [MediaItem::class], version = 1)
+abstract class MediaItemSQLiteDatabase : RoomDatabase() {
+    abstract fun getDao(): RoomSQLiteAccessInterfaceForMediaItem
 }
 
 // when using room:
 // 1. which data shall be persisted in the db? -> Entity
 // 2. which operations do we need to call on the db for these data? -> dao interface
-// 3. which concrete db shall provide us the data and the operations?
+// 3. which concrete db shall provide us the data and the operations? -> database class

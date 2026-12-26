@@ -27,13 +27,19 @@ fun MediaItemListView(
                 updatedState,
                 onSelect = { item ->
                     item.title += (" " + item.title)
-                    crudOperations.updateItem(item)
-                    updatedState.value = true
+
+                    Thread {
+                        crudOperations.updateItem(item)
+                        updatedState.value = true
+                    }.start()
+
                     Log.i(logger, "modified myItem to: $item")
                 },
                 onSelectOptions = { item ->
                     Log.i(logger, "will remove element from list: ${item}")
-                    crudOperations.deleteItem(item)
+                    Thread {
+                        crudOperations.deleteItem(item)
+                    }.start()
                 },
             )
             if (index < crudOperations.getAllItems().lastIndex) {
