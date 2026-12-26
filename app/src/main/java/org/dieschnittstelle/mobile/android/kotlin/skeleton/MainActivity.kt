@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.LocalDatabaseMediaItemCRUDOperationsImpl
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.SimpleMediaItemCRUDOperationsImpl
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.MADDemoTheme
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.MediaDetailview
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.MediaOverview
 
 class MainActivity : ComponentActivity() {
@@ -20,7 +21,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MADDemoTheme {
-                MediaOverview(mediaItemsCRUDOperations)
+                //MediaOverview(mediaItemsCRUDOperations)
+                MediaDetailview()
             }
         }
     }
