@@ -10,11 +10,13 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItemCRUDOperations
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomItem
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.ActionDialog
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.MediaItemListView
 
 @Composable
@@ -23,6 +25,13 @@ fun MediaOverview(
     navController: NavHostController,
     modifier: Modifier = Modifier,
 ) {
+
+    val logger = "MediaOverview"
+    Log.i(logger, "recomposing")
+
+    val showActionDialog = mutableStateOf(false)
+
+    val selectedItemForEdit = mutableStateOf(generateRandomItem())
 
     Thread {
         crudOperations.readAllItems()
@@ -53,6 +62,18 @@ fun MediaOverview(
         },
 
         ) { innerPadding ->
-        MediaItemListView(crudOperations, navController, modifier = Modifier.padding(innerPadding))
+        Log.i(logger + " Scaffold", "recomposition")
+        MediaItemListView(
+            showActionDialog,
+            selectedItemForEdit,
+            crudOperations,
+            navController,
+            modifier = Modifier.padding(innerPadding),
+        )
+        if (showActionDialog.value) {
+            Log.i(logger, "onDismissRequest")
+            ActionDialog(showActionDialog, selectedItemForEdit)
+        }
+
     }
 }
