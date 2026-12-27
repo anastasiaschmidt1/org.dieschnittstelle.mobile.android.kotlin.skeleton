@@ -13,15 +13,19 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItem
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItemCRUDOperations
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ActionDialog(
     showDialog: MutableState<Boolean>,
     selectedItemForEdit: MutableState<MediaItem>,
+    showEditDialog: MutableState<Boolean>,
+    crudOperations: MediaItemCRUDOperations,
 ) {
 
     val logger = "ActionDialog"
@@ -38,6 +42,8 @@ fun ActionDialog(
             Text(
                 text = selectedItemForEdit.value.title,
                 fontSize = 35.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(12.dp),
             )
             HorizontalDivider()
@@ -45,6 +51,7 @@ fun ActionDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
+                        showEditDialog.value = true
                         showDialog.value = false
                     },
             ) {
@@ -58,6 +65,9 @@ fun ActionDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
+                        Thread {
+                            crudOperations.deleteItem(selectedItemForEdit.value)
+                        }.start()
                         showDialog.value = false
                     },
             ) {

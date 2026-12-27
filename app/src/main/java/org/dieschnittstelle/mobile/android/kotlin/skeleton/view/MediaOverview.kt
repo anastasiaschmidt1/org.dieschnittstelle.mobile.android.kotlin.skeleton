@@ -17,6 +17,7 @@ import androidx.navigation.NavHostController
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItemCRUDOperations
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomItem
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.ActionDialog
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.EditDialog
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.MediaItemListView
 
 @Composable
@@ -30,6 +31,8 @@ fun MediaOverview(
     Log.i(logger, "recomposing")
 
     val showActionDialog = mutableStateOf(false)
+
+    val showEditDialog = mutableStateOf(false)
 
     val selectedItemForEdit = mutableStateOf(generateRandomItem())
 
@@ -48,6 +51,7 @@ fun MediaOverview(
                     Log.i("FloatingActionButton", "adding new element to the list $newItem")
 
                     Thread {
+                        showEditDialog.value = true
                         crudOperations.createItem(newItem)
                     }.start()
                 },
@@ -71,8 +75,11 @@ fun MediaOverview(
             modifier = Modifier.padding(innerPadding),
         )
         if (showActionDialog.value) {
-            Log.i(logger, "onDismissRequest")
-            ActionDialog(showActionDialog, selectedItemForEdit)
+            ActionDialog(showActionDialog, selectedItemForEdit, showEditDialog, crudOperations)
+        }
+
+        if (showEditDialog.value) {
+            EditDialog(showEditDialog, selectedItemForEdit, crudOperations)
         }
 
     }

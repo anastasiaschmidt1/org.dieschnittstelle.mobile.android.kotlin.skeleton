@@ -76,6 +76,9 @@ class LocalDatabaseMediaItemCRUDOperationsImpl(context: Context) : MediaItemCRUD
         // call update on the database
         crudOperations.update(item)
         // than update the state for triggering ui update
+        val posOfUpdatedItem = mediaItemsStateList.indexOf(item)
+        mediaItemsStateList[posOfUpdatedItem] = MediaItem(item.title, item.src)
+        mediaItemsStateList[posOfUpdatedItem].added = item.added
         return true;
     }
 
