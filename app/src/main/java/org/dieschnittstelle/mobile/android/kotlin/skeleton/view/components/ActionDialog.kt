@@ -11,48 +11,44 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItem
-import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItemCRUDOperations
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ActionDialog(
-    showDialog: MutableState<Boolean>,
-    selectedItemForEdit: MutableState<MediaItem>,
-    showEditDialog: MutableState<Boolean>,
-    crudOperations: MediaItemCRUDOperations,
+    viewModel: MediaItemSharedViewModel,
 ) {
-
-    val logger = "ActionDialog"
 
     val sheetState = rememberModalBottomSheetState()
 
     ModalBottomSheet(
         sheetState = sheetState,
         onDismissRequest = {
-            showDialog.value = false
+            viewModel.showActionDialog.value = false
         },
     ) {
         Column {
+
             Text(
-                text = selectedItemForEdit.value.title,
+                text = viewModel.selectedItemForEdit.value.title,
                 fontSize = 35.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(12.dp),
             )
+
             HorizontalDivider()
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
-                        showEditDialog.value = true
-                        showDialog.value = false
+                        viewModel.showEditDialog.value = true
+                        viewModel.showActionDialog.value = false
                     },
             ) {
                 Text(
@@ -61,14 +57,18 @@ fun ActionDialog(
                     modifier = Modifier.padding(12.dp),
                 )
             }
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
+                        val item = viewModel.selectedItemForEdit.value
+
                         Thread {
-                            crudOperations.deleteItem(selectedItemForEdit.value)
+                            viewModel.deleteItem(item)
                         }.start()
-                        showDialog.value = false
+
+                        viewModel.showActionDialog.value = false
                     },
             ) {
                 Text(

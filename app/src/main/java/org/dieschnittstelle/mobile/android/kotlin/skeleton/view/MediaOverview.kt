@@ -1,6 +1,5 @@
 package org.dieschnittstelle.mobile.android.kotlin.skeleton.view
 
-import android.annotation.SuppressLint
 import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -11,90 +10,69 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItemCRUDOperations
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomItem
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.ActionDialog
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.EditDialog
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.MediaItemListView
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.ProgressDialog
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
-@SuppressLint("UnrememberedMutableState")
 @Composable
 fun MediaOverview(
-    crudOperations: MediaItemCRUDOperations,
+    viewModel: MediaItemSharedViewModel,
     navController: NavHostController,
     modifier: Modifier = Modifier,
 ) {
-
     val logger = "MediaOverview"
     Log.i(logger, "recomposing")
 
-    val showActionDialog = rememberSaveable() { mutableStateOf(false) }
-
-    val showEditDialog = mutableStateOf(false)
-
-    val selectedItemForEdit = mutableStateOf(generateRandomItem())
-
-    val showProgressDialog = mutableStateOf(true)
-
-
-
-    Thread {
-        Thread.sleep(3000)
-        crudOperations.readAllItems()
-        showProgressDialog.value = false
-    }.start()
-
-    Log.i("MediaOverview", "read items: ${crudOperations.getAllItems()}")
+    LaunchedEffect(viewModel) {
+        Thread {
+            // Thread.sleep(3000)
+            viewModel.readAllItems()
+        }.start()
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         floatingActionButton = {
             FloatingActionButton(
-                {
-                    val newItem = generateRandomItem()
-                    Log.i("FloatingActionButton", "adding new element to the list $newItem")
+                onClick = {
+                    viewModel.selectedItemForEdit.value =
+                        generateRandomItem()
 
-                    Thread {
-                        showEditDialog.value = true
-                        crudOperations.createItem(newItem)
-                    }.start()
-                },
-            )
-            {
+                    viewModel.showEditDialog.value = true
+                }
+            ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    "Add new item",
-                    modifier = Modifier.size(50.dp),
+                    contentDescription = "Add new item",
+                    modifier = Modifier.size(50.dp)
                 )
             }
-        },
+        }
+    ) { innerPadding ->
 
-        ) { innerPadding ->
-        Log.i(logger + " Scaffold", "recomposition")
         MediaItemListView(
-            showActionDialog,
-            selectedItemForEdit,
-            crudOperations,
+            viewModel,
             navController,
-            modifier = Modifier.padding(innerPadding),
+            modifier = Modifier.padding(innerPadding)
         )
-        if (showActionDialog.value) {
-            ActionDialog(showActionDialog, selectedItemForEdit, showEditDialog, crudOperations)
+
+        if (viewModel.showActionDialog.value) {
+            ActionDialog(viewModel)
         }
 
-        if (showEditDialog.value) {
-            EditDialog(showEditDialog, selectedItemForEdit, crudOperations)
+        if (viewModel.showEditDialog.value) {
+            EditDialog(viewModel)
         }
 
-        if (showProgressDialog.value) {
-            ProgressDialog(showProgressDialog)
+        if (viewModel.showProgressDialog.value) {
+            ProgressDialog(viewModel.showProgressDialog)
         }
-
     }
 }
