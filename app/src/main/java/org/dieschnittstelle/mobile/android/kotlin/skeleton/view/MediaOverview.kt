@@ -1,5 +1,6 @@
 package org.dieschnittstelle.mobile.android.kotlin.skeleton.view
 
+import android.annotation.SuppressLint
 import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -11,6 +12,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -19,7 +21,9 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomI
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.ActionDialog
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.EditDialog
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.MediaItemListView
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.ProgressDialog
 
+@SuppressLint("UnrememberedMutableState")
 @Composable
 fun MediaOverview(
     crudOperations: MediaItemCRUDOperations,
@@ -30,14 +34,20 @@ fun MediaOverview(
     val logger = "MediaOverview"
     Log.i(logger, "recomposing")
 
-    val showActionDialog = mutableStateOf(false)
+    val showActionDialog = rememberSaveable() { mutableStateOf(false) }
 
     val showEditDialog = mutableStateOf(false)
 
     val selectedItemForEdit = mutableStateOf(generateRandomItem())
 
+    val showProgressDialog = mutableStateOf(true)
+
+
+
     Thread {
+        Thread.sleep(3000)
         crudOperations.readAllItems()
+        showProgressDialog.value = false
     }.start()
 
     Log.i("MediaOverview", "read items: ${crudOperations.getAllItems()}")
@@ -80,6 +90,10 @@ fun MediaOverview(
 
         if (showEditDialog.value) {
             EditDialog(showEditDialog, selectedItemForEdit, crudOperations)
+        }
+
+        if (showProgressDialog.value) {
+            ProgressDialog(showProgressDialog)
         }
 
     }
