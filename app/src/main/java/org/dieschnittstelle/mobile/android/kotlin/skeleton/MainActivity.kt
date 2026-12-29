@@ -37,12 +37,12 @@ class MainActivity : ComponentActivity() {
             MADDemoTheme {
                 NavHost(
                     navController = navController,
-                    startDestination = "overview"
+                    startDestination = "detailview/-1",
                 ) {
                     composable("overview") {
                         MediaOverview(
                             mediaItemSharedViewModel,
-                            navController
+                            navController,
                         )
                     }
 
@@ -55,7 +55,7 @@ class MainActivity : ComponentActivity() {
                         MediaDetailview(
                             itemIdAsLong,
                             mediaItemSharedViewModel,
-                            navController
+                            navController,
                         )
                     }
                 }
