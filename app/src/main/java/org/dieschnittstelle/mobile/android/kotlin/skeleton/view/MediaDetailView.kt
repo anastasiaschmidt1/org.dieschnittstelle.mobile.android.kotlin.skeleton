@@ -1,6 +1,8 @@
 package org.dieschnittstelle.mobile.android.kotlin.skeleton.view
 
 import android.app.Activity
+import android.content.Context
+import android.content.Intent
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -24,11 +26,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomItem
@@ -61,6 +66,8 @@ fun MediaDetailview(
         mutableStateOf(mediaItem!!.src)
     }
 
+    val currentContext = LocalContext.current
+
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         Log.i(logger, "got uri: $uri")
         imgSrc.value = uri.toString()
@@ -83,7 +90,7 @@ fun MediaDetailview(
                     if (imgSrc.value != mediaItem!!.src) {
                         IconButton(
                             onClick = {
-                                mediaItem.src = imgSrc.value
+                                mediaItem.src = useSelectedImage(imgSrc, currentContext)
                                 Thread {
                                     viewModel.updateItem(mediaItem)
                                 }.start()
@@ -142,4 +149,12 @@ fun MediaDetailview(
             )
         }
     }
+}
+
+
+fun useSelectedImage(imgSrc: MutableState<String>, context: Context): String {
+
+    context.contentResolver.takePersistableUriPermission(imgSrc.value.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION)
+
+    return imgSrc.value
 }
