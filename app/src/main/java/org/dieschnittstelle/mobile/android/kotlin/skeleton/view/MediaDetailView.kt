@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Menu
@@ -23,6 +24,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -55,8 +57,13 @@ fun MediaDetailview(
         return
     }
 
+    val imgSrc = remember {
+        mutableStateOf(mediaItem!!.src)
+    }
+
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         Log.i(logger, "got uri: $uri")
+        imgSrc.value = uri.toString()
     }
 
     Scaffold(
@@ -73,6 +80,23 @@ fun MediaDetailview(
                     )
                 },
                 actions = {
+                    if (imgSrc.value != mediaItem!!.src) {
+                        IconButton(
+                            onClick = {
+                                mediaItem.src = imgSrc.value
+                                Thread {
+                                    viewModel.updateItem(mediaItem)
+                                }.start()
+                                navController.popBackStack()
+                            },
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = "Save Item",
+                                modifier = Modifier.size(30.dp),
+                            )
+                        }
+                    }
                     IconButton(
                         onClick = {
                             pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -110,7 +134,8 @@ fun MediaDetailview(
                 .verticalScroll(rememberScrollState()),
         ) {
             AsyncImage(
-                model = mediaItem.src,
+                // model = mediaItem!!.src,
+                model = imgSrc.value,
                 contentDescription = mediaItem.title,
                 modifier = Modifier.fillMaxWidth(),
                 contentScale = ContentScale.FillWidth,

@@ -13,7 +13,7 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomI
 import java.util.concurrent.atomic.AtomicBoolean
 
 class MediaItemSharedViewModel(
-    val crudRepository: MediaItemCRUDRepository
+    val crudRepository: MediaItemCRUDRepository,
 ) : ViewModel() {
 
     val mediaItemStateList = mutableStateListOf<MediaItem>()
@@ -69,19 +69,17 @@ class MediaItemSharedViewModel(
     fun updateItem(item: MediaItem) {
         crudRepository.updateItem(item)
 
-        mainHandler.post {
-            val indexOfUpdatedItem = mediaItemStateList.indexOfFirst {
-                it.id == item.id
-            }
-
-            if (indexOfUpdatedItem >= 0) {
-                val updatedItem = MediaItem(item.title, item.src)
-                updatedItem.id = item.id
-                updatedItem.added = item.added
-
-                mediaItemStateList[indexOfUpdatedItem] = updatedItem
-            }
+        val indexOfUpdatedItem = mediaItemStateList.indexOfFirst {
+            it.id == item.id
         }
+
+        if (indexOfUpdatedItem == -1) return
+
+        mediaItemStateList[indexOfUpdatedItem] =
+            MediaItem(item.title, item.src)
+
+        mediaItemStateList[indexOfUpdatedItem].added = item.added
+        mediaItemStateList[indexOfUpdatedItem].id = item.id
     }
 
     companion object {
@@ -89,7 +87,7 @@ class MediaItemSharedViewModel(
             viewModelFactory {
                 initializer {
                     MediaItemSharedViewModel(
-                        crudRepository = repository
+                        crudRepository = repository,
                     )
                 }
             }
