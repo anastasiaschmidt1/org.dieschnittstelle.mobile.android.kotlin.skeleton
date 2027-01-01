@@ -50,7 +50,12 @@ fun MediaItemView(
                         onSelect.invoke(myItemObj)
                     },
             )
-            .padding(horizontal = Spacing.sm, vertical = Spacing.xs),
+            .padding(
+                start = Spacing.sm,
+                end = Spacing.xxs,
+                top = Spacing.xs,
+                bottom = Spacing.xs,
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AsyncImage(
