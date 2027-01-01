@@ -21,6 +21,8 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.Media
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.ProgressDialog
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
+// Die Übersicht zeigt je nach Zustand im ViewModel den passenden Dialog. [Kommentar KI-generiert]
+// [BAS1.3] Öffne über das Plus den Dialog zum Erstellen eines Eintrags.
 @Composable
 fun MediaOverview(
     viewModel: MediaItemSharedViewModel,
@@ -30,6 +32,8 @@ fun MediaOverview(
     val logger = "MediaOverview"
     Log.i(logger, "recomposing")
 
+    // LaunchedEffect startet den Ladevorgang beim Eintritt in die Übersicht. [Kommentar KI-generiert]
+    // [BAS1.3] Lies die Einträge aus der lokalen Datenbank und zeige sie in der Liste an.
     LaunchedEffect(viewModel) {
         Thread {
             // Thread.sleep(3000)

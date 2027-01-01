@@ -17,6 +17,8 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSh
 
 class MainActivity : ComponentActivity() {
 
+    // onCreate verbindet beide Ansichten mit demselben ViewModel. [Kommentar KI-generiert]
+    // [BAS4.4] Öffne die Leseansicht für den ausgewählten Listeneintrag.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -48,6 +50,8 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
+                    // Die Route liefert die ID als Text. Die Suche braucht einen Long. [Kommentar KI-generiert]
+                    // [BAS4.3] Zeige das Bild des gewählten Eintrags über die gesamte Bildschirmbreite.
                     composable("detailview/{itemId}") { backStackEntry ->
                         val itemIdAsString =
                             backStackEntry.arguments?.getString("itemId")

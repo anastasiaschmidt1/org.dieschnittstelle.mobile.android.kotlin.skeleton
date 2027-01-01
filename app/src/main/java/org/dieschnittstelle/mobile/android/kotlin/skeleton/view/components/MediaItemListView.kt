@@ -11,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
+// Die LazyColumn erstellt die Listenzeilen bei Bedarf. [Kommentar KI-generiert]
+// [BAS1.2] Zeige pro Zeile Bild, Titel, Erstellungsdatum und das Optionssymbol.
 @Composable
 fun MediaItemListView(
     viewModel: MediaItemSharedViewModel,

@@ -17,6 +17,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
+// Das Menü verwendet selectedItemForEdit und löscht derzeit ohne Rückfrage. [Kommentar KI-generiert]
+// [BAS2.1] Zeige den Titel des Eintrags und die Aktionen „Löschen“ und „Editieren“ an.
+// [FRM3.4–5] Frage in Listen- und Leseansicht vor dem Löschen nach einer Bestätigung.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ActionDialog(

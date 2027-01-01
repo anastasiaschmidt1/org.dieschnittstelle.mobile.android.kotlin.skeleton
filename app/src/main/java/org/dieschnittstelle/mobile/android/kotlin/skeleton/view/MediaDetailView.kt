@@ -40,6 +40,8 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSh
 import java.io.File
 import java.io.FileOutputStream
 
+// Die Leseansicht sucht den Eintrag anhand der übergebenen itemId. [Kommentar KI-generiert]
+// [BAS4.1] Zeige den Titel des ausgewählten Eintrags in der Kopfzeile.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MediaDetailview(
@@ -69,6 +71,8 @@ fun MediaDetailview(
 
     val currentContext = LocalContext.current
 
+    // Die Bildauswahl ändert zunächst nur die vorläufige Bildquelle imgSrc. [Kommentar KI-generiert]
+    // [FRM1.1–2] Ergänze im Editierdialog eine Bildauswahl mit Vorschau.
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         Log.i(logger, "got uri: $uri")
         imgSrc.value = uri.toString()
@@ -152,6 +156,8 @@ fun MediaDetailview(
     }
 }
 
+// useSelectedImage kopiert das Bild in den App-Speicher und liefert die Datei-URI. [Kommentar KI-generiert]
+// [FRM1.8] Mache das Bild beim Speichern des Eintrags dauerhaft lokal verfügbar.
 fun useSelectedImage(imgSrc: MutableState<String>, context: Context): String {
 
     val logger = "MediaDetailView"

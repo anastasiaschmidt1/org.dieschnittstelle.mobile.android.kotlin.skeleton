@@ -14,6 +14,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
+// readAllItems blendet den Ladekreis im finally-Block wieder aus. [Kommentar KI-generiert]
+// [BAS1.3] Zeige die geladenen Einträge in der Übersicht an.
 @Composable
 fun ProgressDialog(
     showDialog: MutableState<Boolean>,

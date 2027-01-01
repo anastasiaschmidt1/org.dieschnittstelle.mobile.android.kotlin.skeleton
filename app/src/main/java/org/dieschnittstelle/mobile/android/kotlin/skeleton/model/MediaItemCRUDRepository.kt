@@ -10,6 +10,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Update
 
+// Das ViewModel greift über diese Schnittstelle auf die Daten zu. [Kommentar KI-generiert]
+// [BAS1.3] Führe alle Lese- und Schreibvorgänge in der lokalen Datenbank aus.
 interface MediaItemCRUDRepository {
 
     fun createItem(item: MediaItem): MediaItem
@@ -31,6 +33,8 @@ class MediaItemRepositoryImpl(
     val crudOperations: RoomSQLiteAccessInterfaceForMediaItem =
         db.getDao()
 
+    // createItem übernimmt die von Room vergebene ID in das Objekt. [Kommentar KI-generiert]
+    // [BAS3.8] Speichere beim Erstellen einen neuen Eintrag in der Datenbank.
     override fun createItem(item: MediaItem): MediaItem {
         val id = crudOperations.create(item)
         item.id = id
@@ -52,6 +56,8 @@ class MediaItemRepositoryImpl(
     }
 }
 
+// Room erzeugt aus den DAO-Methoden den Code für den Datenbankzugriff. [Kommentar KI-generiert]
+// [BAS1.3] Ermögliche das Anlegen, Lesen, Ändern und Löschen lokaler Einträge.
 @Dao
 interface RoomSQLiteAccessInterfaceForMediaItem {
 

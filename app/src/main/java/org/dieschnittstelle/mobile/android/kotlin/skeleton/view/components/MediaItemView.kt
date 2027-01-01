@@ -29,6 +29,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+// onSelect meldet die Auswahl der Zeile, onSelectOptions den Klick auf die drei Punkte. [Kommentar KI-generiert]
+// [BAS2.2] Öffne über das Optionssymbol das Aktionsmenü für diesen Eintrag.
 @Composable
 fun MediaItemView(
     myItemObj: MediaItem,

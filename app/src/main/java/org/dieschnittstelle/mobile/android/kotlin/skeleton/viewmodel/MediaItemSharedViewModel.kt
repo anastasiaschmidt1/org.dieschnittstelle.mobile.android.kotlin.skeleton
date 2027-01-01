@@ -12,12 +12,13 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItemCRUDRe
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomItem
 import java.util.concurrent.atomic.AtomicBoolean
 
+// Das ViewModel hält die Liste, die aktuelle Auswahl und die Dialogzustände. [Kommentar KI-generiert]
+// [BAS2.6] Öffne beim Bearbeiten den Dialog für den ausgewählten Eintrag.
 class MediaItemSharedViewModel(
     val crudRepository: MediaItemCRUDRepository,
 ) : ViewModel() {
 
     val mediaItemStateList = mutableStateListOf<MediaItem>()
-
     val showActionDialog = mutableStateOf(false)
     val showEditDialog = mutableStateOf(false)
     val selectedItemForEdit = mutableStateOf(generateRandomItem())
@@ -44,6 +45,8 @@ class MediaItemSharedViewModel(
         }
     }
 
+    // loadingStarted verhindert doppelte Abfragen. mainHandler aktualisiert die UI. [Kommentar KI-generiert]
+    // [BAS1.3] Lade die gespeicherten Einträge beim Öffnen der Übersicht und zeige sie an.
     fun readAllItems() {
         if (!loadingStarted.compareAndSet(false, true)) {
             return
@@ -66,6 +69,8 @@ class MediaItemSharedViewModel(
         }
     }
 
+    // updateItem ersetzt das Listenobjekt, damit Compose die Änderung erkennt. [Kommentar KI-generiert]
+    // [BAS3.8] Zeige die Änderungen nach dem Speichern in der Liste an.
     fun updateItem(item: MediaItem) {
         crudRepository.updateItem(item)
 
@@ -83,6 +88,8 @@ class MediaItemSharedViewModel(
     }
 
     companion object {
+        // Die Factory übergibt dem ViewModel das Repository der Activity. [Kommentar KI-generiert]
+        // [BAS1.3] Verwende die lokale Datenbank für alle Änderungen an den Einträgen.
         fun factory(repository: MediaItemCRUDRepository) =
             viewModelFactory {
                 initializer {
