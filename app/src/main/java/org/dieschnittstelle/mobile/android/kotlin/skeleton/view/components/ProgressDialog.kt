@@ -3,16 +3,15 @@ package org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color.Companion.White
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Sizes
 
 // readAllItems blendet den Ladekreis im finally-Block wieder aus. [Kommentar KI-generiert]
 // [BAS1.3] Zeige die geladenen Einträge in der Übersicht an.
@@ -32,9 +31,9 @@ fun ProgressDialog(
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(100.dp)
-                .background(White, shape = RoundedCornerShape(8.dp)),
+            modifier = modifier
+                .size(Sizes.progressDialog)
+                .background(MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.large),
         ) {
             CircularProgressIndicator()
         }

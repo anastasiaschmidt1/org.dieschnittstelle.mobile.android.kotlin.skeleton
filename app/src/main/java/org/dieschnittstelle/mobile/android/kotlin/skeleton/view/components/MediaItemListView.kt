@@ -5,8 +5,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
@@ -30,11 +28,8 @@ fun MediaItemListView(
 
         itemsIndexed(viewModel.mediaItemStateList) { index, item ->
 
-            val updatedState = remember { mutableStateOf(false) }
-
             MediaItemView(
                 item,
-                updatedState,
                 onSelect = { item ->
                     navController.navigate("detailview/${item.id}")
                 },

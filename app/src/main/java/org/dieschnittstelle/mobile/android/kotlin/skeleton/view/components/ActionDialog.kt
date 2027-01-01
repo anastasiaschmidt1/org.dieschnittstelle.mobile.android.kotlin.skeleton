@@ -7,14 +7,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Spacing
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
 // Das Menü verwendet selectedItemForEdit und löscht derzeit ohne Rückfrage. [Kommentar KI-generiert]
@@ -38,10 +38,10 @@ fun ActionDialog(
 
             Text(
                 text = viewModel.selectedItemForEdit.value.title,
-                fontSize = 35.sp,
+                style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(12.dp),
+                modifier = Modifier.padding(Spacing.sm),
             )
 
             HorizontalDivider()
@@ -56,8 +56,8 @@ fun ActionDialog(
             ) {
                 Text(
                     text = "Edit",
-                    fontSize = 35.sp,
-                    modifier = Modifier.padding(12.dp),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(Spacing.sm),
                 )
             }
 
@@ -76,8 +76,8 @@ fun ActionDialog(
             ) {
                 Text(
                     text = "Delete",
-                    fontSize = 35.sp,
-                    modifier = Modifier.padding(12.dp),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(Spacing.sm),
                 )
             }
         }

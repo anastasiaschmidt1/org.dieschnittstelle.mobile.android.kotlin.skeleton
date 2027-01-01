@@ -3,10 +3,10 @@ package org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components
 import android.util.Log
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -14,18 +14,18 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItem
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Sizes
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Spacing
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -33,7 +33,6 @@ import java.util.Locale
 @Composable
 fun MediaItemView(
     myItemObj: MediaItem,
-    updated: MutableState<Boolean>,
     onSelect: (MediaItem) -> Unit,
     onSelectOptions: (MediaItem) -> Unit,
     modifier: Modifier = Modifier,
@@ -41,35 +40,34 @@ fun MediaItemView(
     val logger = "MediaItemView"
 
     Log.i(logger, "recomposing for: ${myItemObj}")
-    updated.value = false
-
 
     Row(
         modifier = modifier
-            .padding(0.dp, 5.dp, 0.dp, 5.dp)
             .clickable(
                 onClick =
                     {
                         Log.i(logger, "onSelect will be run")
                         onSelect.invoke(myItemObj)
                     },
-            ),
+            )
+            .padding(horizontal = Spacing.sm, vertical = Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AsyncImage(
             model = myItemObj.src,
             contentDescription = myItemObj.title,
-            modifier = Modifier
-                .width(100.dp)
-                .height(100.dp),
+            modifier = Modifier.size(Sizes.thumbnail),
             contentScale = ContentScale.Crop, // Anpassung ggü. der Demo damit die Bilder nicht verzerrt werden
             //contentScale = ContentScale.FillBounds,
         )
-        Spacer(Modifier.width(20.dp))
-        Column(modifier = Modifier.weight(1f)) {
+        Spacer(Modifier.width(Spacing.sm))
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+        ) {
             Text(
                 text = myItemObj.title,
-                fontSize = 30.sp,
+                style = MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 // Laufschrift zum ausprobieren:
                 // modifier = Modifier.basicMarquee(),
@@ -78,13 +76,8 @@ fun MediaItemView(
             Text(
                 text = SimpleDateFormat("dd.MMMM.yyyy HH:mm", Locale.GERMANY)
                     .format(Date(myItemObj.added)),
-                fontSize = 15.sp,
-            ) // Datum in eine lesbare Form überführen (Umsetzung mit Ai)
-            Text(
-                text = updated.value.toString(),
-                fontSize = 15.sp,
-                modifier = Modifier.height(0.dp),
-            )
+                style = MaterialTheme.typography.bodyMedium,
+            ) // Datum in eine lesbare Form überführen (Umsetzung mit AI)
         }
         IconButton(
             onClick = {
@@ -96,7 +89,7 @@ fun MediaItemView(
                 imageVector = Icons.Default.MoreVert,
                 contentDescription = "Options",
                 tint = Color.DarkGray,
-                modifier = Modifier.size(50.dp),
+                modifier = Modifier.size(Sizes.icon),
             )
         }
     }

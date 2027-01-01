@@ -31,11 +31,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomItem
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Sizes
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 import java.io.File
 import java.io.FileOutputStream
@@ -88,7 +88,7 @@ fun MediaDetailview(
                     Icon(
                         imageVector = Icons.Default.Menu,
                         contentDescription = "Menu",
-                        modifier = Modifier.size(50.dp),
+                        modifier = Modifier.size(Sizes.icon),
                     )
                 },
                 actions = {
@@ -105,7 +105,7 @@ fun MediaDetailview(
                             Icon(
                                 imageVector = Icons.Default.Check,
                                 contentDescription = "Save Item",
-                                modifier = Modifier.size(30.dp),
+                                modifier = Modifier.size(Sizes.icon),
                             )
                         }
                     }
@@ -117,7 +117,7 @@ fun MediaDetailview(
                         Icon(
                             imageVector = Icons.Default.Edit,
                             contentDescription = "Select Image",
-                            modifier = Modifier.size(30.dp),
+                            modifier = Modifier.size(Sizes.icon),
                         )
                     }
                     IconButton(
@@ -132,7 +132,7 @@ fun MediaDetailview(
                         Icon(
                             imageVector = Icons.Default.Delete,
                             contentDescription = "Delete",
-                            modifier = Modifier.size(30.dp),
+                            modifier = Modifier.size(Sizes.icon),
                         )
                     }
                 },
