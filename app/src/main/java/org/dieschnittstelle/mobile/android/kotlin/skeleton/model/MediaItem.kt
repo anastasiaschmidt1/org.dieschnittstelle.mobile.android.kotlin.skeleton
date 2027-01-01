@@ -4,8 +4,20 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import kotlin.random.Random
 
-val titles = listOf("lorem", "ipsum", "bla bla", "keks")
-val dims = listOf(50, 100, 150, 200, 300, 500)
+val titles = listOf(
+    "xs",
+    "Titel kurz",
+    "ein mittellanger Beispieltitel",
+    "Donaudampfschifffahrtsgesellschaftskapitän",
+    "Das hier ist ein sehr sehr langer Titel, fast schon unnötig lang, aber gut zum Testen",
+    "Lorem-Ipsum-Titel",
+    "Titel 0, 12, 345,6789",
+    "ALLES IN GROSSBUCHSTABEN",
+    "qqqqqqqqqqqq",
+    "WiesiehtesdennmitUmbrüchenaus??",
+    "Ich m@g \$onderz€ichen & benutze sie zu 100 %! #Spaß :) | + * = ?!",
+)
+val dims = listOf(300, 500, 800, 1200, 1800)
 
 // [BAS3.2] Lass das Titelfeld bei neuen Einträgen leer und zeige beim Bearbeiten den bisherigen Titel.
 fun generateRandomItem(): MediaItem {
