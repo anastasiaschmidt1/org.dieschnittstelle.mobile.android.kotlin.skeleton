@@ -1,6 +1,7 @@
 package org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components
 
 import android.util.Log
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,8 +30,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-// onSelect meldet die Auswahl der Zeile, onSelectOptions den Klick auf die drei Punkte. [Kommentar KI-generiert]
-// [BAS2.2] Öffne über das Optionssymbol das Aktionsmenü für diesen Eintrag.
 @Composable
 fun MediaItemView(
     myItemObj: MediaItem,
@@ -63,7 +62,8 @@ fun MediaItemView(
             modifier = Modifier
                 .width(100.dp)
                 .height(100.dp),
-            contentScale = ContentScale.FillBounds,
+            contentScale = ContentScale.Crop, // Anpassung ggü. der Demo damit die Bilder nicht verzerrt werden
+            //contentScale = ContentScale.FillBounds,
         )
         Spacer(Modifier.width(20.dp))
         Column(modifier = Modifier.weight(1f)) {
@@ -71,13 +71,15 @@ fun MediaItemView(
                 text = myItemObj.title,
                 fontSize = 30.sp,
                 maxLines = 1,
+                // Laufschrift zum ausprobieren:
+                // modifier = Modifier.basicMarquee(),
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = SimpleDateFormat("dd.MMMM.yyyy HH:mm", Locale.GERMANY)
                     .format(Date(myItemObj.added)),
                 fontSize = 15.sp,
-            )
+            ) // Datum in eine lesbare Form überführen (Umsetzung mit Ai)
             Text(
                 text = updated.value.toString(),
                 fontSize = 15.sp,

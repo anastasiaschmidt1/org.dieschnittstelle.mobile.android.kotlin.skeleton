@@ -16,7 +16,6 @@ fun generateRandomItem(): MediaItem {
     return MediaItem(title, "https:picsum.photos/$width/$height")
 }
 
-// [BAS1.1
 // Datenmodell: MediaItem Objekte verfügen über die folgenden Attribute: Titel, Bildquelle, Erstellungsdatum
 // @Entity kennzeichnet für Room eine Klasse als DB-Entität
 @Entity
