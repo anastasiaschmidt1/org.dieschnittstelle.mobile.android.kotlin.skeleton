@@ -1,6 +1,7 @@
 package org.dieschnittstelle.mobile.android.kotlin.skeleton.view
 
 import android.util.Log
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -16,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -59,6 +61,9 @@ fun MediaOverview(
                 title = {
                     Text("Medien")
                 },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                ),
                 navigationIcon = {
                     IconButton(
                         onClick = {
@@ -120,10 +125,11 @@ fun MediaOverview(
                 "Mobile Application Development – Semesterprojekt WS 2026/2027",
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
                     .navigationBarsPadding()
                     .padding(horizontal = Spacing.sm, vertical = Spacing.xs),
             )
         },
 
-    )
+        )
 }
