@@ -17,13 +17,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
@@ -36,13 +32,13 @@ import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomItem
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Sizes
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.AppScaffold
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 import java.io.File
 import java.io.FileOutputStream
 
 // Die Leseansicht sucht den Eintrag anhand der übergebenen itemId. [Kommentar KI-generiert]
 // [BAS4.1] Zeige den Titel des ausgewählten Eintrags in der Kopfzeile.
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MediaDetailview(
     itemId: Long,
@@ -78,65 +74,53 @@ fun MediaDetailview(
         imgSrc.value = uri.toString()
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(mediaItem.title)
-                },
-                navigationIcon = {
+    AppScaffold(
+        title = mediaItem.title,
+        modifier = modifier,
+        actions = {
+            if (imgSrc.value != mediaItem.src) {
+                IconButton(
+                    onClick = {
+                        mediaItem.src = useSelectedImage(imgSrc, currentContext)
+                        Thread {
+                            viewModel.updateItem(mediaItem)
+                        }.start()
+                        navController.popBackStack()
+                    },
+                ) {
                     Icon(
-                        imageVector = Icons.Default.Menu,
-                        contentDescription = "Menu",
+                        imageVector = Icons.Default.Check,
+                        contentDescription = "Save Item",
                         modifier = Modifier.size(Sizes.icon),
                     )
+                }
+            }
+            IconButton(
+                onClick = {
+                    pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                 },
-                actions = {
-                    if (imgSrc.value != mediaItem.src) {
-                        IconButton(
-                            onClick = {
-                                mediaItem.src = useSelectedImage(imgSrc, currentContext)
-                                Thread {
-                                    viewModel.updateItem(mediaItem)
-                                }.start()
-                                navController.popBackStack()
-                            },
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Check,
-                                contentDescription = "Save Item",
-                                modifier = Modifier.size(Sizes.icon),
-                            )
-                        }
-                    }
-                    IconButton(
-                        onClick = {
-                            pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        },
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Edit,
-                            contentDescription = "Select Image",
-                            modifier = Modifier.size(Sizes.icon),
-                        )
-                    }
-                    IconButton(
-                        onClick = {
-                            Thread {
-                                viewModel.deleteItem(mediaItem)
-                            }.start()
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = "Select Image",
+                    modifier = Modifier.size(Sizes.icon),
+                )
+            }
+            IconButton(
+                onClick = {
+                    Thread {
+                        viewModel.deleteItem(mediaItem)
+                    }.start()
 
-                            navController.popBackStack()
-                        },
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = "Delete",
-                            modifier = Modifier.size(Sizes.icon),
-                        )
-                    }
+                    navController.popBackStack()
                 },
-            )
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = "Delete",
+                    modifier = Modifier.size(Sizes.icon),
+                )
+            }
         },
     ) { innerPadding ->
         Column(
