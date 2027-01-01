@@ -49,9 +49,12 @@ fun MediaItemListView(
                 },
             )
 
+            // Divider entfernen, stattdessen sorgen Abstände für optische Trennung
+            /*
             if (index < viewModel.mediaItemStateList.lastIndex) {
                 HorizontalDivider()
             }
+             */
         }
     }
 }
