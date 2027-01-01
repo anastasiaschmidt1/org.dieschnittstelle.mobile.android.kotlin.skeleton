@@ -10,7 +10,6 @@ import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
@@ -23,6 +22,8 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.window.DialogProperties
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItem
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppShapes
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppTypography
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Spacing
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
@@ -55,11 +56,11 @@ fun EditDialog(
             modifier = Modifier
                 .wrapContentWidth()
                 .wrapContentHeight(),
-            shape = MaterialTheme.shapes.large,
+            shape = AppShapes.large,
         ) {
             Text(
                 "Create/Edit",
-                style = MaterialTheme.typography.titleMedium,
+                style = AppTypography.titleMedium,
                 modifier = Modifier
                     .padding(Spacing.sm)
                     .fillMaxWidth(),

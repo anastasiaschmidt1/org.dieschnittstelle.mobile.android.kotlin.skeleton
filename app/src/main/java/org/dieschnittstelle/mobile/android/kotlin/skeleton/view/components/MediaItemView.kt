@@ -14,16 +14,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import coil.compose.AsyncImage
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItem
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppColors
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppTypography
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Sizes
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Spacing
 import java.text.SimpleDateFormat
@@ -72,7 +72,7 @@ fun MediaItemView(
         ) {
             Text(
                 text = myItemObj.title,
-                style = MaterialTheme.typography.titleMedium,
+                style = AppTypography.titleMedium,
                 maxLines = 1,
                 // Laufschrift zum ausprobieren:
                 // modifier = Modifier.basicMarquee(),
@@ -81,7 +81,7 @@ fun MediaItemView(
             Text(
                 text = SimpleDateFormat("dd.MMMM.yyyy HH:mm", Locale.GERMANY)
                     .format(Date(myItemObj.added)),
-                style = MaterialTheme.typography.bodyMedium,
+                style = AppTypography.bodyMedium,
             ) // Datum in eine lesbare Form überführen (Umsetzung mit AI)
         }
         IconButton(
@@ -93,7 +93,7 @@ fun MediaItemView(
             Icon(
                 imageVector = Icons.Default.MoreVert,
                 contentDescription = "Options",
-                tint = Color.DarkGray,
+                tint = AppColors.onSurfaceVariant,
                 modifier = Modifier.size(Sizes.icon),
             )
         }
