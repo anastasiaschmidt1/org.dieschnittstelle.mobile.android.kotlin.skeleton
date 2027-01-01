@@ -29,7 +29,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-
 @Composable
 fun MediaItemView(
     myItemObj: MediaItem,
@@ -63,15 +62,15 @@ fun MediaItemView(
                 .width(100.dp)
                 .height(100.dp),
             contentScale = ContentScale.FillBounds,
-        );
-        Spacer(Modifier.width(20.dp));
+        )
+        Spacer(Modifier.width(20.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = myItemObj.title,
                 fontSize = 30.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-            );
+            )
             Text(
                 text = SimpleDateFormat("dd.MMMM.yyyy HH:mm", Locale.GERMANY)
                     .format(Date(myItemObj.added)),

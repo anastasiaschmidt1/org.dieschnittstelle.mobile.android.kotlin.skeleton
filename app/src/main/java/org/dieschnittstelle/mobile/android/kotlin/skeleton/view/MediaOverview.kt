@@ -46,21 +46,21 @@ fun MediaOverview(
                         generateRandomItem()
 
                     viewModel.showEditDialog.value = true
-                }
+                },
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = "Add new item",
-                    modifier = Modifier.size(50.dp)
+                    modifier = Modifier.size(50.dp),
                 )
             }
-        }
+        },
     ) { innerPadding ->
 
         MediaItemListView(
             viewModel,
             navController,
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier.padding(innerPadding),
         )
 
         if (viewModel.showActionDialog.value) {

@@ -1,8 +1,6 @@
 package org.dieschnittstelle.mobile.android.kotlin.skeleton.view
 
-import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.provider.OpenableColumns
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -66,7 +64,7 @@ fun MediaDetailview(
     }
 
     val imgSrc = remember {
-        mutableStateOf(mediaItem!!.src)
+        mutableStateOf(mediaItem.src)
     }
 
     val currentContext = LocalContext.current
@@ -90,7 +88,7 @@ fun MediaDetailview(
                     )
                 },
                 actions = {
-                    if (imgSrc.value != mediaItem!!.src) {
+                    if (imgSrc.value != mediaItem.src) {
                         IconButton(
                             onClick = {
                                 mediaItem.src = useSelectedImage(imgSrc, currentContext)
@@ -154,21 +152,18 @@ fun MediaDetailview(
     }
 }
 
-
 fun useSelectedImage(imgSrc: MutableState<String>, context: Context): String {
 
     val logger = "MediaDetailView"
 
-
     // context.contentResolver.takePersistableUriPermission(imgSrc.value.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION)
 
     val cursor = context.contentResolver.query(imgSrc.value.toUri(), null, null, null, null)
-    cursor?.use { it ->
+    cursor?.use {
         if (it.moveToFirst()) {
             val origfilename = it.getString(it.getColumnIndexOrThrow(OpenableColumns.DISPLAY_NAME))
             val size = it.getLong(it.getColumnIndexOrThrow(OpenableColumns.SIZE))
             Log.i(logger, "git file $origfilename of size $size")
-
 
             // Originalbilddatenlieferant
             val inputStream = context.contentResolver.openInputStream(
@@ -188,12 +183,8 @@ fun useSelectedImage(imgSrc: MutableState<String>, context: Context): String {
             outputStream.close()
 
             return "file://$file"
-
-
         }
     }
 
     return "https://picsum.photos/500/10"
-
-
 }

@@ -19,13 +19,13 @@ interface MediaItemCRUDRepository {
 }
 
 class MediaItemRepositoryImpl(
-    context: Context
+    context: Context,
 ) : MediaItemCRUDRepository {
 
     val db = Room.databaseBuilder(
         context.applicationContext,
         MediaItemSQLiteDatabase::class.java,
-        "mediaitem-db"
+        "mediaitem-db",
     ).build()
 
     val crudOperations: RoomSQLiteAccessInterfaceForMediaItem =

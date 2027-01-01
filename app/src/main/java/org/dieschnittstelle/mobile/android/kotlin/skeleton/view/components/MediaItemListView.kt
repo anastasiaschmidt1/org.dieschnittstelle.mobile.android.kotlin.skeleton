@@ -21,7 +21,7 @@ fun MediaItemListView(
 
     Log.i(
         logger,
-        "recomposing for list with ${viewModel.mediaItemStateList.size} items"
+        "recomposing for list with ${viewModel.mediaItemStateList.size} items",
     )
 
     LazyColumn(modifier = modifier) {
@@ -39,7 +39,7 @@ fun MediaItemListView(
                 onSelectOptions = { item ->
                     viewModel.selectedItemForEdit.value = item
                     viewModel.showActionDialog.value = true
-                }
+                },
             )
 
             if (index < viewModel.mediaItemStateList.lastIndex) {
