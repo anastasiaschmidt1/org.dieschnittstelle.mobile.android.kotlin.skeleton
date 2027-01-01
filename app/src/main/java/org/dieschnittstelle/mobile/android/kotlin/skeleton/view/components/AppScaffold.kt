@@ -19,6 +19,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Sizes
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Spacing
 
@@ -38,12 +39,20 @@ fun AppScaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text(title) },
+                title = {
+                    Text(
+                        text = title,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = barColor),
                 navigationIcon = {
-                    IconButton(onClick = {
-                        // später kommt hier eine Seitennavigation
-                    }) {
+                    IconButton(
+                        onClick = {
+                            // später kommt hier eine Seitennavigation
+                        },
+                    ) {
                         Icon(
                             imageVector = Icons.Default.Menu,
                             contentDescription = "Menu",
