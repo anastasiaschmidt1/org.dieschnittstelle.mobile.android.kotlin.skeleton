@@ -2,10 +2,13 @@ package org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components
 
 import android.util.Log
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.navigation.NavHostController
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
@@ -17,6 +20,9 @@ fun MediaItemListView(
     navController: NavHostController,
     modifier: Modifier = Modifier,
 ) {
+
+    val listState = rememberLazyListState()
+
     val logger = "MediaItemListView"
 
     Log.i(
@@ -24,12 +30,16 @@ fun MediaItemListView(
         "recomposing for list with ${viewModel.mediaItemStateList.size} items",
     )
 
-    LazyColumn(modifier = modifier) {
+    LazyColumn(
+        modifier = modifier,
+        state = listState,
+    ) {
 
         itemsIndexed(viewModel.mediaItemStateList) { index, item ->
 
             MediaItemView(
                 item,
+                modifier = Modifier.fadeOnScroll(listState, index),
                 onSelect = { item ->
                     navController.navigate("detailview/${item.id}")
                 },
@@ -43,5 +53,23 @@ fun MediaItemListView(
                 HorizontalDivider()
             }
         }
+    }
+}
+
+// UI-Spielerei damit die Elemente, die nicht in View sind von transparent zu sichtbar wechseln
+private fun Modifier.fadeOnScroll(
+    listState: LazyListState,
+    index: Int,
+): Modifier = graphicsLayer {
+    val layout = listState.layoutInfo
+    val row = layout.visibleItemsInfo.find { it.index == index }
+
+    if (row != null) {
+        val top = maxOf(row.offset, layout.viewportStartOffset)
+        val bottom = minOf(row.offset + row.size, layout.viewportEndOffset)
+
+        val visibleHeight = bottom - top
+
+        alpha = (visibleHeight.toFloat() / row.size).coerceIn(0f, 1f)
     }
 }
