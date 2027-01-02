@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Create
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -102,6 +104,11 @@ fun ActionDialog(
                             viewModel.showActionDialog.value = false
                         },
                 ) {
+                    Icon(
+                        imageVector = Icons.Default.Create,
+                        contentDescription = "Edit",
+                        modifier = Modifier.size(Sizes.icon),
+                    )
                     Text(
                         text = "Edit",
                         style = AppTypography.bodyLarge,
@@ -122,6 +129,11 @@ fun ActionDialog(
                             viewModel.showActionDialog.value = false
                         },
                 ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Delete",
+                        modifier = Modifier.size(Sizes.icon),
+                    )
                     Text(
                         text = "Delete",
                         style = AppTypography.bodyLarge,
