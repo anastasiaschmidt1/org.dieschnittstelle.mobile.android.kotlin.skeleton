@@ -1,12 +1,11 @@
 package org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components
 
-import android.util.Log
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -19,9 +18,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.style.TextOverflow
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.MediaItem
-import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppTypography
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Spacing
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
@@ -50,12 +47,12 @@ fun CreateEditDialog(
         mutableStateOf(
             TextFieldValue(
                 text = initialTitle,
-                selection = TextRange(selectedItem.title.length),
+                selection = TextRange(initialTitle.length),
             ),
         )
     } // Damit der Cursor nach dem bereits vorhandenem Text gesetzt wird und nicht vorher
 
-    // Es wird unterschieden ob neues Element angelegt werden soll oder vorhandenes editiert wird
+    // Es wird unterschieden, ob neues Element angelegt werden soll oder vorhandenes editiert wird
     if (selectedItem.id == 0L) {
 
         // Create
@@ -81,12 +78,15 @@ fun CreateEditDialog(
             LaunchedEffect(Unit) {
                 focusRequester.requestFocus()
             }
+            // "Abbrechen"-Button weglassen da "Close"-Button im Template vorhanden ist
+            /*
             DialogAction(
-                text = "Cancel", // "Abbrechen"-Button kann evt. auch weggelassen werden ("Close"-Button im Template vorhanden)
+                text = "Cancel",
                 icon = Icons.Default.Clear,
             ) {
                 viewModel.showEditDialog.value = false
             }
+             */
             DialogAction(
                 text = "Create",
                 icon = Icons.Default.Check,
@@ -112,7 +112,42 @@ fun CreateEditDialog(
                 viewModel.showEditDialog.value = false
             },
         ) {
-            // TODO Inhalt für Edit
+            TextField(
+                modifier = Modifier
+                    .padding(Spacing.sm)
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester),
+                value = titleFieldInput.value,
+                onValueChange = { newValue ->
+                    titleFieldInput.value = newValue
+                },
+            )
+            LaunchedEffect(Unit) {
+                focusRequester.requestFocus()
+            }
+            DialogAction(
+                text = "Delete",
+                icon = Icons.Default.Delete,
+            ) {
+                Thread {
+                    viewModel.deleteItem(selectedItem)
+                }.start()
+
+                viewModel.showEditDialog.value = false
+            }
+
+            DialogAction(
+                text = "Save",
+                icon = Icons.Default.Check,
+            ) {
+                selectedItem.title = titleFieldInput.value.text
+
+                Thread {
+                    viewModel.updateItem(selectedItem)
+                }.start()
+
+                viewModel.showEditDialog.value = false
+            }
         }
     }
 }
