@@ -5,6 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ModalBottomSheet
@@ -13,6 +17,8 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.window.DialogProperties
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppShapes
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppTypography
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Spacing
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
@@ -26,59 +32,66 @@ fun ActionDialog(
     viewModel: MediaItemSharedViewModel,
 ) {
 
-    val sheetState = rememberModalBottomSheetState()
-
-    ModalBottomSheet(
-        sheetState = sheetState,
+    // Action-Dialog analog zu Create/Edit-Dialog als Card umsetzen
+    BasicAlertDialog(
         onDismissRequest = {
             viewModel.showActionDialog.value = false
         },
+        properties = DialogProperties(),
     ) {
-        Column {
+        Card(
+            modifier = Modifier
+                .wrapContentWidth()
+                .wrapContentHeight(),
+            shape = AppShapes.large,
+        )
+        {
+            Column {
 
-            Text(
-                text = viewModel.selectedItemForEdit.value.title,
-                style = AppTypography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(Spacing.sm),
-            )
-
-            HorizontalDivider()
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
-                        viewModel.showEditDialog.value = true
-                        viewModel.showActionDialog.value = false
-                    },
-            ) {
                 Text(
-                    text = "Edit",
-                    style = AppTypography.bodyLarge,
+                    text = viewModel.selectedItemForEdit.value.title,
+                    style = AppTypography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(Spacing.sm),
                 )
-            }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
-                        val item = viewModel.selectedItemForEdit.value
+                HorizontalDivider()
 
-                        Thread {
-                            viewModel.deleteItem(item)
-                        }.start()
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            viewModel.showEditDialog.value = true
+                            viewModel.showActionDialog.value = false
+                        },
+                ) {
+                    Text(
+                        text = "Edit",
+                        style = AppTypography.bodyLarge,
+                        modifier = Modifier.padding(Spacing.sm),
+                    )
+                }
 
-                        viewModel.showActionDialog.value = false
-                    },
-            ) {
-                Text(
-                    text = "Delete",
-                    style = AppTypography.bodyLarge,
-                    modifier = Modifier.padding(Spacing.sm),
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            val item = viewModel.selectedItemForEdit.value
+
+                            Thread {
+                                viewModel.deleteItem(item)
+                            }.start()
+
+                            viewModel.showActionDialog.value = false
+                        },
+                ) {
+                    Text(
+                        text = "Delete",
+                        style = AppTypography.bodyLarge,
+                        modifier = Modifier.padding(Spacing.sm),
+                    )
+                }
             }
         }
     }
