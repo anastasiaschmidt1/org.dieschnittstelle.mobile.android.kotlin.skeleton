@@ -5,14 +5,20 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SegmentedButtonDefaults.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -24,6 +30,7 @@ import androidx.compose.ui.window.DialogProperties
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppColors
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppShapes
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppTypography
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Sizes
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Spacing
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
@@ -62,7 +69,7 @@ fun ActionDialog(
                         Text(
                             text = viewModel.selectedItemForEdit.value.title,
                             style = AppTypography.titleLarge,
-                            maxLines = 2,
+                            maxLines = 2, // TODO: am besten bei Erstellung die max. Länge vorgeben
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
@@ -72,6 +79,19 @@ fun ActionDialog(
                         navigationIconContentColor = titleBarContentColor,
                         actionIconContentColor = titleBarContentColor,
                     ),
+                    actions = {
+                        IconButton(
+                            onClick = {
+                                viewModel.showActionDialog.value = false
+                            },
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = "Close",
+                                modifier = Modifier.size(Sizes.icon),
+                            )
+                        }
+                    },
                 )
 
                 Row(
