@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -118,6 +119,19 @@ fun MediaDetailview(
                 Icon(
                     imageVector = Icons.Default.Delete,
                     contentDescription = "Delete",
+                    modifier = Modifier.size(Sizes.icon),
+                )
+            }
+        },
+        bottomActions = {
+            IconButton(
+                onClick = {
+                    // TODO zurück
+                },
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Back",
                     modifier = Modifier.size(Sizes.icon),
                 )
             }
