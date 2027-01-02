@@ -126,7 +126,7 @@ fun MediaDetailview(
         bottomActions = {
             IconButton(
                 onClick = {
-                    // TODO zurück
+                    navController.navigate("overview")
                 },
             ) {
                 Icon(
