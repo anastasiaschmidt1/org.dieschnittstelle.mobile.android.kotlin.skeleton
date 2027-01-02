@@ -27,19 +27,15 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.AppTypograph
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Spacing
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
 
-// Bei ID 0 ruft der Dialog createItem auf, sonst updateItem. [Kommentar KI-generiert]
-// [BAS3.8] Erstelle oder ändere den Eintrag und aktualisiere die Liste.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EditDialog(
+fun EditDialog_OLD(
     viewModel: MediaItemSharedViewModel,
     modifier: Modifier = Modifier,
 ) {
     val logger = "EditDialog"
     val selectedItem = viewModel.selectedItemForEdit.value
 
-    // rememberSaveable erhält den Titelentwurf beim Drehen des Geräts. [Kommentar KI-generiert]
-    // [ORI1.3] Erhalte beim Drehen den Zustand des Editierdialogs einschließlich der Bildvorschau.
     val titleFieldInput = rememberSaveable(selectedItem.id) {
         mutableStateOf(selectedItem.title)
     }
@@ -115,3 +111,4 @@ fun EditDialog(
         }
     }
 }
+

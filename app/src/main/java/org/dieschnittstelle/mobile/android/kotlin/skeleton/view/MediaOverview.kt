@@ -15,7 +15,7 @@ import org.dieschnittstelle.mobile.android.kotlin.skeleton.model.generateRandomI
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.ui.theme.Sizes
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.ActionDialog
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.AppScaffold
-import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.EditDialog
+import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.CreateEditDialog
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.MediaItemListView
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.view.components.ProgressDialog
 import org.dieschnittstelle.mobile.android.kotlin.skeleton.viewmodel.MediaItemSharedViewModel
@@ -71,7 +71,7 @@ fun MediaOverview(
         }
 
         if (viewModel.showEditDialog.value) {
-            EditDialog(viewModel)
+            CreateEditDialog(viewModel)
         }
 
         if (viewModel.showProgressDialog.value) {
